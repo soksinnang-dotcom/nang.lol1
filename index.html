@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]>      <html class="no-js"> <!--<![endif]-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>nang</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html, body {
+                height: 100%;
+                width: 100%;
+                background-color: #0a0a0a; /* slightly darker to make flashes pop more */
+                overflow: hidden;
+            }
+
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                flex-direction: column;
+                gap: 20px;
+                position: relative;
+            }
+
+            /* Lightning flash overlay */
+            .lightning {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(255, 255, 255, 0.95);
+                opacity: 0;
+                pointer-events: none;
+                z-index: 10;
+                animation: lightningFlash 5s infinite;
+            }
+
+            /* Main image */
+            .a {
+                max-width: 90%;
+                max-height: 70vh;
+                object-fit: contain;
+                display: block;
+                position: relative;
+                z-index: 2;
+                /* shake animation synchronized with lightning flashes */
+                animation: shake 5s infinite;
+            }
+
+            /* Audio controls fixed at bottom */
+            audio {
+                position: fixed;
+                bottom: 30px;
+                left: 50%;
+                transform: translateX(-50%);
+                z-index: 20;
+            }
+
+            /* Keyframes for the lightning flash effect */
+            @keyframes lightningFlash {
+                0%, 9.9%, 11%, 19.9%, 21%, 29.9%, 31%, 39.9%, 41%, 44.9%, 46%, 59.9%, 61%, 69.9%, 71%, 84.9%, 86%, 100% {
+                    opacity: 0;
+                }
+                10%, 20%, 40%, 45%, 70%, 85% {
+                    opacity: 0.9;
+                }
+                10.5%, 20.2%, 40.1%, 45.3%, 70.1%, 85.15% {
+                    opacity: 0;
+                }
+            }
+
+            /* Keyframes for image shake – matches the lightning moments */
+            @keyframes shake {
+                0%, 9.9%, 11%, 19.9%, 21%, 29.9%, 31%, 39.9%, 41%, 44.9%, 46%, 59.9%, 61%, 69.9%, 71%, 84.9%, 86%, 100% {
+                    transform: translate(0, 0);
+                }
+                10%, 20%, 40%, 45%, 70%, 85% {
+                    transform: translate(4px, -3px);
+                }
+                10.5%, 20.2%, 40.1%, 45.3%, 70.1%, 85.15% {
+                    transform: translate(-3px, 2px);
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Lightning animation overlay -->
+        <div class="lightning"></div>
+        
+        <img src="a.png" alt="Image" class="a">
+        
+        <audio autoplay loop>
+            <source src="song2.mp3" type="audio/mpeg">
+        </audio>
+    </body>
+</html>
